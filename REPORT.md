@@ -2,6 +2,8 @@
 
 두 마블 영화가 어떤 인물과 인피니티 스톤으로 이어지는지 그래프에서 찾아, 근거와 함께 답하는 에이전트입니다.
 
+**[데모 써 보기](https://marvel-link-agent-pbzu8dhorvukzpyvmcrldl.streamlit.app/)** (접속 한 번에 10번까지 물을 수 있습니다. 앱이 잠들어 있으면 깨우는 데 잠시 걸립니다.)
+
 ![데모 화면](output/demo_ironman3.png)
 
 ## 1. 만든 것
