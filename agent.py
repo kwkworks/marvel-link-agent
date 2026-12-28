@@ -5,6 +5,7 @@
 실행: python agent.py "아이언맨과 블랙 팬서는 어떻게 이어져?"
 """
 import os
+import re
 import sys
 from functools import lru_cache
 from typing import Literal, TypedDict
@@ -72,7 +73,8 @@ def find_film(text, titles):
     def norm(s):
         return squash(s).lower().replace("져", "저")   # 어벤저스와 어벤져스, 솔저와 솔져를 같게 본다
 
-    key, known = norm(text), {t: [norm(n) for n in [t, *ALIASES.get(t, [])]] for t in titles}
+    key = norm(re.sub(r"(\d)\s*편", r"\1", text))   # "아이언맨 2편"은 "아이언맨 2"로 찾는다
+    known = {t: [norm(n) for n in [t, *ALIASES.get(t, [])]] for t in titles}
     return [t for t in titles if key in known[t]] or [t for t in titles if key and any(key in n for n in known[t])]
 
 
@@ -98,7 +100,7 @@ def find_paths(g, a, b, focus="전체"):
     kinds = LINKS[focus]
     ca, cb = connectors(g, a, kinds), connectors(g, b, kinds)
     found = [(ca[x][0] + cb[x][0], [a, x, b]) for x in ca.keys() & cb.keys()]
-    if not found:
+    if not found and focus == "전체":   # "같은 스톤이 나와?"에 중간 영화를 거친 경로로 답하면 헷갈린다
         for m in (d["name"] for _, d in g.nodes(data=True) if d["type"] == "Film" and d["name"] not in (a, b)):
             cm = connectors(g, m, kinds)
             found += [(ca[x][0] + cm[x][0] + cm[y][0] + cb[y][0], [a, x, m, y, b])
@@ -194,6 +196,12 @@ def build_agent(which):
         what = {"전체": "연결고리", "감독": "같은 감독", "스톤": "같은 인피니티 스톤"}[focus]
         pair = ", ".join(f"《{f}》" for f in state["films"])
         problem = "" if paths else f"그래프에서 근거를 찾지 못했습니다. {pair}: 2홉 안에 두 영화를 잇는 {what} 정보가 없습니다."
+        if not paths and focus != "전체":
+            has = {f: sorted(map(bare, connectors(g, f, LINKS[focus]))) for f in state["films"]}
+            if any(has.values()):   # 한쪽이라도 기록이 없으면 "아니요"라고 단정하지 않는다
+                start = f"아니요, {what}이 아닙니다." if focus == "감독" else f"아니요, {what}은 나오지 않습니다."
+                problem = (start if all(has.values()) else f"{what}인지 알 수 없습니다." if focus == "감독" else f"{what}은 찾지 못했습니다.") + "".join(
+                    f" 《{f}》: {', '.join(names) or '그래프에 기록 없음'}." for f, names in has.items())
         return {"paths": paths, "total": total, "triples": path_triples(g, paths, focus), "problem": problem}
 
     def answer(state):
