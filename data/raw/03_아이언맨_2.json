@@ -1,0 +1,124 @@
+{
+ "directors": [],
+ "cast": [
+  {
+   "actor": "로버트 다우니 주니어",
+   "character": "토니 스타크 / 아이언맨",
+   "quote": "로버트 다우니 주니어 - 토니 스타크 / 아이언맨 역"
+  },
+  {
+   "actor": "귀네스 팰트로",
+   "character": "페퍼 포츠",
+   "quote": "귀네스 팰트로 - 페퍼 포츠 역"
+  },
+  {
+   "actor": "미키 루크",
+   "character": "이반 반코",
+   "quote": "미키 루크 - 이반 반코 역"
+  },
+  {
+   "actor": "스칼릿 요한슨",
+   "character": "나타샤 로마노바 / 블랙 위도우",
+   "quote": "스칼릿 요한슨 - 나타샤 로마노바 / 블랙 위도우 역"
+  },
+  {
+   "actor": "돈 치들",
+   "character": "제임스 로드 / 워 머신",
+   "quote": "돈 치들 - 제임스 로드 / 워 머신 역"
+  },
+  {
+   "actor": "샘 록웰",
+   "character": "저스틴 해머",
+   "quote": "샘 록웰 - 저스틴 해머 역"
+  },
+  {
+   "actor": "새뮤얼 L. 잭슨",
+   "character": "닉 퓨리",
+   "quote": "새뮤얼 L. 잭슨 - 닉 퓨리 역"
+  },
+  {
+   "actor": "클라크 그레그",
+   "character": "필 콜슨",
+   "quote": "클라크 그레그 - 필 콜슨 역"
+  },
+  {
+   "actor": "존 슬래터리",
+   "character": "하워드 스타크",
+   "quote": "존 슬래터리 - 하워드 스타크 역"
+  },
+  {
+   "actor": "존 패브로",
+   "character": "해피 호건",
+   "quote": "존 패브로 - 해피 호건 역"
+  },
+  {
+   "actor": "폴 베타니",
+   "character": "자비스",
+   "quote": "폴 베타니 - 자비스 역"
+  },
+  {
+   "actor": "게리 샌드링",
+   "character": "스턴",
+   "quote": "게리 샌드링 - 스턴 역"
+  },
+  {
+   "actor": "레슬리 비브",
+   "character": "크리스틴 에버하트",
+   "quote": "레슬리 비브 - 크리스틴 에버하트 역"
+  },
+  {
+   "actor": "케이트 마라",
+   "character": "연방 보안관",
+   "quote": "케이트 마라 - 연방 보안관 역"
+  },
+  {
+   "actor": "올리비아 먼",
+   "character": "체스 로버츠",
+   "quote": "올리비아 먼 - 체스 로버츠 역"
+  },
+  {
+   "actor": "일론 머스크",
+   "character": null,
+   "quote": "일론 머스크 - 본인 역"
+  },
+  {
+   "actor": "크리스티안 아만포",
+   "character": null,
+   "quote": "크리스티안 아만포 - 본인 역"
+  },
+  {
+   "actor": "빌 오라일리",
+   "character": null,
+   "quote": "빌 오라일리 - 본인 역"
+  },
+  {
+   "actor": "애덤 골드스타인",
+   "character": null,
+   "quote": "애덤 골드스타인 - 본인 역"
+  },
+  {
+   "actor": "스탠 리",
+   "character": null,
+   "quote": "스탠 리 - 본인 역"
+  }
+ ],
+ "plot_characters": [
+  {
+   "character": "토니 스타크",
+   "quote": "천재 공학자이자 억만장자 사업가인 '토니 스타크'는"
+  },
+  {
+   "character": "페퍼 포츠",
+   "quote": "자신의 비서인 페퍼 포츠에게 위임하고"
+  },
+  {
+   "character": "이반 반코",
+   "quote": "러시아인 이반 반코에게 기습을 받은"
+  },
+  {
+   "character": "아이언맨",
+   "quote": "사람들이 무적이라 생각하던 아이언맨이 이반을 상대로 고전하는데다가"
+  }
+ ],
+ "stones": []
+}

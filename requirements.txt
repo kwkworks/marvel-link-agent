@@ -1,0 +1,7 @@
+networkx>=3.4
+openai>=3
+pydantic>=2
+python-dotenv>=1
+pyvis==0.3.2
+langgraph>=1
+streamlit>=1.60

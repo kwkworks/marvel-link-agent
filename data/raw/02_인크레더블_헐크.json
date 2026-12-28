@@ -1,0 +1,143 @@
+{
+ "directors": [],
+ "cast": [
+  {
+   "actor": "에드워드 노턴",
+   "character": "브루스 배너 / 헐크",
+   "quote": "에드워드 노턴 - 브루스 배너 / 헐크"
+  },
+  {
+   "actor": "루 퍼리그노",
+   "character": "헐크",
+   "quote": "루 퍼리그노 - 헐크 목소리"
+  },
+  {
+   "actor": "리브 타일러",
+   "character": "베티 로스",
+   "quote": "리브 타일러 - 베티 로스"
+  },
+  {
+   "actor": "팀 로스",
+   "character": "에밀 블론스키 / 어보미네이션",
+   "quote": "팀 로스 - 에밀 블론스키 / 어보미네이션"
+  },
+  {
+   "actor": "팀 블레이크 넬슨",
+   "character": "새뮤얼 스턴스",
+   "quote": "팀 블레이크 넬슨 - 새뮤얼 스턴스"
+  },
+  {
+   "actor": "타이 버렐",
+   "character": "레너드 샘슨",
+   "quote": "타이 버렐 - 레너드 샘슨"
+  },
+  {
+   "actor": "윌리엄 허트",
+   "character": "새디어스 \"선더볼트\" 로스",
+   "quote": "윌리엄 허트 - 새디어스 \"선더볼트\" 로스"
+  },
+  {
+   "actor": "크리스티나 캐벗",
+   "character": "캐슬린 스파 소령",
+   "quote": "크리스티나 캐벗 - 캐슬린 스파 소령"
+  },
+  {
+   "actor": "로버트 다우니 주니어",
+   "character": "토니 스타크",
+   "quote": "로버트 다우니 주니어(카메오) - 토니 스타크"
+  },
+  {
+   "actor": "스탠 리",
+   "character": null,
+   "quote": "스탠 리 - 카메오"
+  },
+  {
+   "actor": "마이클 K. 윌리엄스",
+   "character": null,
+   "quote": "마이클 K. 윌리엄스"
+  },
+  {
+   "actor": "폴 솔스",
+   "character": "스탠 리",
+   "quote": "폴 솔스 - 스탠 리"
+  },
+  {
+   "actor": "빌 빅스비",
+   "character": null,
+   "quote": "빌 빅스비"
+  },
+  {
+   "actor": "힉슨 그레이시",
+   "character": null,
+   "quote": "힉슨 그레이시"
+  },
+  {
+   "actor": "피터 멘사",
+   "character": "조 겔러 장군",
+   "quote": "피터 멘사 - 조 겔러 장군"
+  },
+  {
+   "actor": "마틴 스타",
+   "character": null,
+   "quote": "마틴 스타"
+  },
+  {
+   "actor": "P. J. 커",
+   "character": "짐 윌슨",
+   "quote": "P. J. 커 - 짐 윌슨"
+  },
+  {
+   "actor": "니컬러스 레이스",
+   "character": "잭 맥기",
+   "quote": "니컬러스 레이스 - 잭 맥기"
+  },
+  {
+   "actor": "데보라 나시멘투",
+   "character": "마치냐",
+   "quote": "데보라 나시멘투 - 마치냐"
+  }
+ ],
+ "plot_characters": [
+  {
+   "character": "새디어스 로스",
+   "quote": "미국 육군 장군 새디어스 로스는"
+  },
+  {
+   "character": "베티",
+   "quote": "그의 딸 베티의 동료이자 남자친구인"
+  },
+  {
+   "character": "브루스 배너",
+   "quote": "브루스 배너 박사와 만나"
+  },
+  {
+   "character": "헐크",
+   "quote": "배너는 헐크로 변신하게 된다"
+  },
+  {
+   "character": "에밀 블론스키",
+   "quote": "에밀 블론스키가 이끄는 특수부대를"
+  },
+  {
+   "character": "미스터 블루",
+   "quote": "배너는 미스터 블루에게 연락하여"
+  },
+  {
+   "character": "레너드 샘슨",
+   "quote": "베티의 새로운 남자친구인 레너드 샘슨 박사"
+  },
+  {
+   "character": "새뮤얼 스턴스",
+   "quote": "미스터 블루는 세포 생물학자 새뮤얼 스턴스 박사로"
+  },
+  {
+   "character": "어보미네이션",
+   "quote": "이 실험으로 블론스키는 어보미네이션으로 돌연변이화되는데"
+  },
+  {
+   "character": "토니 스타크",
+   "quote": "토니 스타크가 바에서 로스에게 접근하여"
+  }
+ ],
+ "stones": []
+}
