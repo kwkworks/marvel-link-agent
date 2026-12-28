@@ -1,4 +1,7 @@
 """마블 영화 연결고리 데모. 실행: streamlit run app.py"""
+import threading
+from datetime import datetime, timedelta, timezone
+
 import networkx as nx
 import streamlit as st
 
@@ -8,10 +11,42 @@ from visualize import draw, legend
 
 TITLES = {"before": "바꾸기 전", "after": "바꾼 후"}
 SHOWN = 10   # 화면에 보이는 경로 수. 인피니티 스톤은 순위가 낮아도 모두 보인다
+PER_VISIT, PER_DAY = 10, 100   # 공개 데모의 요금을 막는 제한. 접속 한 번에, 그리고 모두 합쳐 하루에 물을 수 있는 횟수
 KO = {"ACTED_IN": "출연", "DIRECTED": "연출", "APPEARS_IN": "등장", "PLAYED": "배역을 맡음", "FEATURED_IN": "등장"}
 
 agent = st.cache_resource(build_agent)
 graph = st.cache_resource(lambda which: load(GRAPHS[which]))
+
+
+class DailyCount:
+    """모든 접속자가 함께 쓰는 하루 횟수. 한국 시간 자정에, 또는 앱이 다시 시작되면 0이 된다."""
+
+    def __init__(self):
+        self.lock, self.day, self.used = threading.Lock(), None, 0
+
+    def take(self):
+        today = datetime.now(timezone(timedelta(hours=9))).date()
+        with self.lock:   # 동시에 물어도 제한을 넘지 않게 한다
+            if self.day != today:
+                self.day, self.used = today, 0
+            if self.used >= PER_DAY:
+                return False
+            self.used += 1
+            return True
+
+
+daily = st.cache_resource(DailyCount)
+
+
+def limit_message():
+    """물을 수 있으면 횟수를 하나 쓰고 빈 문자열을, 없으면 이유를 돌려준다."""
+    used = st.session_state.get("used", 0)
+    if used >= PER_VISIT:
+        return f"한 번 접속해서 물을 수 있는 {PER_VISIT}번을 모두 썼습니다."
+    if not daily().take():
+        return f"오늘 데모에서 물을 수 있는 {PER_DAY}번이 모두 쓰였습니다. 내일 다시 이용해 주세요."
+    st.session_state.used = used + 1
+    return ""
 
 
 def shown(paths):
@@ -82,6 +117,8 @@ with st.form("ask"):
 
 if asked and not question:
     st.info("영화 두 편을 넣어 질문을 적어 주세요.")
+elif asked and (message := limit_message()):
+    st.warning(message)
 elif asked:
     try:
         with st.spinner("그래프에서 찾고 있습니다"):
@@ -93,6 +130,8 @@ elif asked:
     except Exception as e:         # 키 오류, 연결 끊김 등. 자세한 내용에 키 일부가 들어갈 수 있어 종류만 보인다
         st.session_state.pop("result", None)
         st.error(f"OpenAI에서 답을 받지 못했습니다 ({type(e).__name__}). 인터넷 연결과 API 키를 확인한 뒤 다시 시도해 주세요.")
+
+st.caption(f"남은 질문: {PER_VISIT - st.session_state.get('used', 0)}번")
 
 if "result" in st.session_state:
     question, outs = st.session_state.result

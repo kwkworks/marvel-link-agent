@@ -24,6 +24,8 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
+공개 데모의 요금을 막기 위해 접속 한 번에 10번, 모두 합쳐 하루 100번까지만 물을 수 있다. 숫자는 `app.py`의 `PER_VISIT`과 `PER_DAY`에서 바꾼다.
+
 | 파일 | 하는 일 |
 | --- | --- |
 | `collect_docs.py` | 위키백과 문서를 받는다 |
